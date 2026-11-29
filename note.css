@@ -1,0 +1,160 @@
+/* ---------- notes page (load after style.css) ---------- */
+* { font-family: 'MontSerratRegular', 'NotoSansThai', sans-serif; }
+
+:root {
+    --page: #f6f5f2;
+    --ink: #2b2b2b;
+    --muted: #8a8780;
+    --accent: #2b2b2b;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;          /* มือถือ: ไม่โดนแถบเบราว์เซอร์กินพื้นที่ */
+    background: var(--page);
+    color: var(--ink);
+}
+
+/* board */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 110px;   /* เผื่อที่ให้ปุ่ม + ไม่บังข้อความล่างสุด */
+    overflow-x: clip;           /* โน้ตที่เอียงต้องไม่ดันให้หน้าเลื่อนข้าง */
+}
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 22px 18px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* prompt: หน้าว่าง = อยู่กลางจอ / มีโน้ตแล้ว = ดันไปอยู่ล่างสุดใต้โน้ตทั้งหมด */
+.prompt {
+    margin: auto;
+    font-size: 15px;
+    text-align: center;
+    color: var(--muted);
+}
+main.has-notes .prompt {
+    margin: auto auto 0;
+    padding-top: 56px;
+}
+.prompt-btn {
+    margin-left: 4px;
+    padding: 7px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    color: var(--nav-ink);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+.prompt-btn:hover { background: var(--nav-hover); }
+.prompt-btn:focus-visible { outline: 3px solid var(--nav-ink); outline-offset: 2px; }
+
+/* note */
+.note {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 130px;
+    padding: 12px 12px 8px;
+    background: var(--c);
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    transform: rotate(var(--r));
+    transition: transform .15s ease;
+}
+.note:hover { transform: rotate(0deg) scale(1.03); z-index: 1; }
+.note-msg { font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-name { margin-top: 10px; font-size: 12px; text-align: right; }
+.note-date { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; margin-top: 6px; padding-top: 4px; font-size: 10px; color: rgba(0,0,0,.5); border-top: 1px dashed rgba(0,0,0,.2); }
+
+.note-del {
+    display: none;
+    position: absolute; top: 3px; right: 3px;
+    width: 22px; height: 22px;
+    border: 0; border-radius: 50%;
+    background: rgba(0,0,0,.12); color: var(--ink);
+    font-size: 14px; line-height: 1; cursor: pointer;
+}
+.note-del:hover { background: #d94f4f; color: #fff; }
+body.owner .note-del { display: block; }
+body.owner .note-msg { padding-right: 26px; }   /* ข้อความไม่ชนปุ่มลบ */
+
+/* add button */
+.add-btn {
+    position: fixed; right: 24px; bottom: 24px;
+    width: 56px; height: 56px;
+    border: 0; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 30px; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease;
+}
+.add-btn:hover { transform: scale(1.08); }
+.add-btn:focus-visible, .prompt-btn:focus-visible, .btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 3px solid #6aa7ff; outline-offset: 2px; }
+
+/* dialog */
+.note-dialog {
+    margin: auto;
+    width: min(380px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;            /* คีย์บอร์ดมือถือเด้งขึ้นแล้วกล่องยังเลื่อนได้ */
+    padding: 22px;
+    border: 0; border-radius: 6px;
+    background: #fffdf5; color: var(--ink);
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+.note-dialog::backdrop { background: rgba(0,0,0,.35); }
+.note-dialog h2 { font-size: 18px; margin-bottom: 14px; }
+.note-dialog label { display: block; margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+.note-dialog input, .note-dialog textarea {
+    width: 100%; padding: 9px 10px;
+    border: 1px solid #d8d4c8; border-radius: 4px;
+    background: #fff; font-size: 14px; resize: vertical;
+}
+.counter { margin-top: 4px; font-size: 11px; color: var(--muted); text-align: right; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.btn-primary, .btn-ghost { padding: 9px 16px; border-radius: 4px; font-size: 14px; cursor: pointer; }
+.btn-primary { border: 0; background: var(--accent); color: #fff; }
+.btn-ghost { border: 1px solid #d8d4c8; background: transparent; color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+    .note, .add-btn, .prompt-btn { transition: none; }
+}
+
+/* ---------- มือถือ / จอเล็ก ---------- */
+@media (max-width: 560px) {
+    main { padding: 16px 16px 100px; }
+    .board { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px 14px; }
+    .note { min-height: 120px; padding: 10px 10px 7px; }
+    .prompt { font-size: 14px; line-height: 2.2; }
+    .prompt-btn { padding: 9px 20px; font-size: 14px; }
+    .add-btn { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    .note-dialog { padding: 18px; }
+    .note-dialog h2 { font-size: 17px; }
+    /* iOS จะซูมหน้าอัตโนมัติถ้าช่องกรอกเล็กกว่า 16px */
+    .note-dialog input, .note-dialog textarea { font-size: 16px; }
+    .btn-primary, .btn-ghost { min-height: 44px; }
+}
+
+/* จอสัมผัส: ปุ่มลบกดง่ายขึ้น, ไม่ต้องขยายโน้ตตอนแตะ */
+@media (pointer: coarse) {
+    .note-del { width: 30px; height: 30px; font-size: 18px; }
+    body.owner .note-msg { padding-right: 34px; }
+}
+@media (hover: none) {
+    .note:hover { transform: rotate(var(--r)); }
+}
+
+
+/* สถานะโหลด / ผิดพลาด */
+main.loading .prompt { visibility: hidden; }
+.board-msg { grid-column: 1 / -1; text-align: center; font-size: 14px; color: var(--muted); }

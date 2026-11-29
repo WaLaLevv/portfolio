@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | Dreamwurld's World</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="note.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a class="logo-wrap" href="index.html" aria-label="Dreamwurld หน้าแรก">
+                <img class="logo-img" src="images/stickman.webp" alt="">
+                <span class="logo-text">Dreamwurld</span>
+            </a>
+            <div class="menu-links">
+                <a href="home.html">About Me</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="notes.html" aria-current="page">Notes</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="loading">
+        <div id="board" class="board" aria-live="polite"></div>
+
+        <p class="prompt">
+            ลองเขียนโน้ตถึงเพื่อนสักหน่อยไหม,
+            <button id="prompt-btn" class="prompt-btn" type="button">เขียนเลย</button>
+        </p>
+    </main>
+
+    <button id="add-btn" class="add-btn" type="button" aria-label="เขียนโน้ตถึง Dream">+</button>
+
+    <dialog id="note-dialog" class="note-dialog">
+        <form id="note-form" method="dialog">
+            <h2>เขียนข้อความถึง Dream ^^</h2>
+
+            <label for="note-name">ชื่อของคุณ</label>
+            <input id="note-name" type="text" maxlength="30" required autocomplete="nickname" placeholder="เขียนชื่อของคุณ">
+
+            <label for="note-message">ข้อความ</label>
+            <textarea id="note-message" maxlength="200" rows="4" required placeholder="เขียนข้อความของคุณถึง Dream ^^"></textarea>
+            <p class="counter"><span id="note-count">0</span>/200</p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-btn" class="btn-ghost">ยกเลิก</button>
+                <button type="submit" class="btn-primary">แปะโน้ต</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="note.js"></script>
+</body>
+</html>
