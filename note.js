@@ -138,7 +138,7 @@ onSnapshot(q, (snap) => {
     main.classList.remove('loading');
     const p = document.createElement('p');
     p.className = 'board-msg';
-    p.textContent = 'โหลดโน้ตไม่สำเร็จ ลองรีเฟรชอีกครั้ง';
+    p.textContent = 'โหลดโน้ตไม่สำเร็จ ลองรีเฟรชอีกครั้งนะ ^^';
     board.replaceChildren(p);
 });
 
@@ -165,7 +165,7 @@ form.addEventListener('submit', async (e) => {
     const sentToday = sent.day === today ? sent.n : 0;
     if (!isOwner && sentToday >= MAX_NOTES_PER_VISITOR_PER_DAY) {
         e.preventDefault();
-        alert('วันนี้ส่งครบแล้ว ลองใหม่พรุ่งนี้นะ');
+        alert('วันนี้ส่งครบแล้ว ลองใหม่พรุ่งนี้นะ ^^');
         return;
     }
 
@@ -174,6 +174,6 @@ form.addEventListener('submit', async (e) => {
         if (!isOwner) localStorage.setItem('dream-sent', JSON.stringify({ day: today, n: sentToday + 1 }));
     } catch (err) {
         console.error(err);
-        alert('ส่งโน้ตไม่สำเร็จ ลองใหม่อีกครั้งนะ');
+        alert('ส่งโน้ตไม่สำเร็จ ลองใหม่อีกครั้งนะ ^^');
     }
 });
