@@ -36,6 +36,24 @@ onAuthStateChanged(auth, (user) => {
     document.body.classList.toggle('owner', isOwner);
 });
 
+// แปลง error ของ Firebase Auth เป็นข้อความที่บอกสาเหตุจริง
+function loginErrorMessage(err) {
+    const code = (err && err.code) || 'unknown';
+    const reasons = {
+        'auth/invalid-credential': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+        'auth/wrong-password': 'รหัสผ่านไม่ถูกต้อง',
+        'auth/user-not-found': 'ไม่พบบัญชีนี้ใน Firebase (เช็กอีเมลใน Authentication > Users)',
+        'auth/invalid-email': 'รูปแบบอีเมลใน firebase-config.js ไม่ถูกต้อง',
+        'auth/operation-not-allowed': 'ยังไม่ได้เปิด Email/Password (Authentication > Sign-in method)',
+        'auth/unauthorized-domain': 'โดเมนนี้ยังไม่ได้เพิ่มใน Authorized domains (Authentication > Settings)',
+        'auth/too-many-requests': 'ลองผิดหลายครั้งเกินไป รอสักพักแล้วลองใหม่',
+        'auth/network-request-failed': 'เชื่อมต่ออินเทอร์เน็ตไม่ได้',
+        'auth/api-key-not-valid': 'apiKey ใน firebase-config.js ไม่ถูกต้อง',
+        'auth/invalid-api-key': 'apiKey ใน firebase-config.js ไม่ถูกต้อง'
+    };
+    return 'ล็อกอินไม่สำเร็จ: ' + (reasons[code] || 'ไม่ทราบสาเหตุ') + '\n(' + code + ')';
+}
+
 function clearHash() { history.replaceState(null, '', location.pathname); }
 
 async function handleHash() {
@@ -51,7 +69,10 @@ async function handleHash() {
         const pw = prompt('รหัสเจ้าของเว็บ');
         if (pw === null) return;
         try { await signInWithEmailAndPassword(auth, OWNER_EMAIL, pw); }
-        catch { alert('รหัสไม่ถูกต้อง'); }
+        catch (err) {
+            console.error(err);
+            alert(loginErrorMessage(err));
+        }
     }
 }
 window.addEventListener('hashchange', handleHash);

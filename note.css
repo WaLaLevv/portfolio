@@ -15,7 +15,16 @@ body {
     min-height: 100dvh;          /* มือถือ: ไม่โดนแถบเบราว์เซอร์กินพื้นที่ */
     background: var(--page);
     color: var(--ink);
+
+    background-color: #eed4ef;
+    background-image:
+    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+    url("images/cutebackground.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+
 
 /* board */
 main {

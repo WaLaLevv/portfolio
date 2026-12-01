@@ -81,6 +81,16 @@ nav {
     display: flex;
     align-items: center;
     gap: 6px;
+    margin-left: auto;        /* ดันเมนูไปชิดขวา เหลือนาฬิกาอยู่ขวาสุด */
+}
+
+/* นาฬิกาเวลาไทย (สร้างโดย clock.js) */
+.nav-clock {
+    flex-shrink: 0;
+    color: #000;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .menu-links a {
@@ -101,10 +111,11 @@ nav {
 }
 
 @media (max-width: 560px) {
-    .nav-container { padding: 8px 12px; }
+    .nav-container { padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
     .logo-text { display: none; }
     .menu-links { gap: 2px; }
-    .menu-links a { padding: 7px 10px; font-size: 14px; }
+    .menu-links a { padding: 6px 8px; font-size: 13px; }
+    .nav-clock { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
