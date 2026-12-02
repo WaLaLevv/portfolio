@@ -18,7 +18,7 @@ body {
 
     background-color: #eed4ef;
     background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+    linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
     url("images/cutebackground.png");
     background-size: cover;
     background-position: center;
